@@ -1,0 +1,31 @@
+# Todos los PNG y GIF válidos de emojis/ aparecen automáticamente.
+# Estos ajustes son opcionales y se pueden añadir por reacción.
+# Un permiso personalizado requiere concesión explícita (o ser operador).
+emojis:
+  risa:
+    display-name: "Risa"
+  amor:
+    display-name: "Amor"
+  llorar:
+    display-name: "Llorar"
+  enojo:
+    display-name: "Enojo"
+  calavera:
+    display-name: "Calavera"
+  genial:
+    display-name: "Genial"
+  ojos:
+    display-name: "Ojos"
+  aplauso:
+    display-name: "Aplauso"
+  fiesta:
+    display-name: "Fiesta"
+  interrogacion:
+    display-name: "Interrogación"
+#  ejemplo:
+#    file: ejemplo.png
+#    display-name: "Ejemplo"
+#    permission: "emojicraft.use.ejemplo"
+#    duration: 3
+#    enabled: true
+#    symbol: "★"

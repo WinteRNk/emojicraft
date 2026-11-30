@@ -1,0 +1,13 @@
+# map utiliza PNG y GIF. text utiliza símbolos en un Display con billboard.
+mode: map
+cooldown-seconds: 5
+default-duration-seconds: 3
+max-duration-seconds: 10
+view-distance: 24
+max-emojis: 64
+max-active: 24
+# Los límites históricos max-png-* también aplican a GIF.
+max-png-bytes: 1048576
+max-png-dimension: 512
+# Máximo total de identificadores de mapas reservados por el plugin.
+map-pool-limit: 128

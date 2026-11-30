@@ -1,0 +1,10 @@
+target/
+*.jar
+*.class
+.env
+.env.*
+.idea/
+.vscode/
+__pycache__/
+run/
+logs/
