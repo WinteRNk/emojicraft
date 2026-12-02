@@ -79,33 +79,7 @@ record Catalog(Settings settings, Map<String, Reaction> reactions) {
             throw new IOException("La carpeta emojis/ debe ser un directorio local.");
         }
 
-        Map<String, Path> candidates = new TreeMap<>();
-        Set<String> ambiguous = new HashSet<>();
-        try (var listing = Files.newDirectoryStream(images)) {
-            int scanned = 0;
-            for (Path path : listing) {
-                if (++scanned > MAX_DIRECTORY_ENTRIES) {
-                    throw new IOException("emojis/ contiene más de " + MAX_DIRECTORY_ENTRIES + " entradas");
-                }
-                String name = path.getFileName().toString();
-                String lower = name.toLowerCase(Locale.ROOT);
-                if (!(lower.endsWith(".png") || lower.endsWith(".gif"))) {
-                    continue;
-                }
-                String id = lower.substring(0, lower.length() - 4);
-                if (!validId(id)) {
-                    warning.accept("Nombre de imagen no permitido: " + clean(name, 80));
-                    continue;
-                }
-                if (candidates.putIfAbsent(id, path) != null) {
-                    ambiguous.add(id);
-                }
-            }
-        }
-        for (String id : ambiguous) {
-            candidates.remove(id);
-            warning.accept("Imagen duplicada por nombre: " + id);
-        }
+        Map<String, Path> candidates = findImages(images, warning);
         Map<String, String> files = new TreeMap<>();
         candidates.forEach((id, path) -> files.put(id, path.getFileName().toString()));
         if (entries != null) {
@@ -180,6 +154,37 @@ record Catalog(Settings settings, Map<String, Reaction> reactions) {
             }
         }
         return new Catalog(settings, Collections.unmodifiableMap(result));
+    }
+
+    private static Map<String, Path> findImages(Path images, Consumer<String> warning) throws IOException {
+        Map<String, Path> candidates = new TreeMap<>();
+        Set<String> ambiguous = new HashSet<>();
+        try (var listing = Files.newDirectoryStream(images)) {
+            int scanned = 0;
+            for (Path path : listing) {
+                if (++scanned > MAX_DIRECTORY_ENTRIES) {
+                    throw new IOException("emojis/ contiene más de " + MAX_DIRECTORY_ENTRIES + " entradas");
+                }
+                String name = path.getFileName().toString();
+                String lower = name.toLowerCase(Locale.ROOT);
+                if (!(lower.endsWith(".png") || lower.endsWith(".gif"))) {
+                    continue;
+                }
+                String id = lower.substring(0, lower.length() - 4);
+                if (!validId(id)) {
+                    warning.accept("Nombre de imagen no permitido: " + clean(name, 80));
+                    continue;
+                }
+                if (candidates.putIfAbsent(id, path) != null) {
+                    ambiguous.add(id);
+                }
+            }
+        }
+        for (String id : ambiguous) {
+            candidates.remove(id);
+            warning.accept("Imagen duplicada por nombre: " + id);
+        }
+        return candidates;
     }
 
     private static YamlConfiguration yaml(Path path) throws Exception {
