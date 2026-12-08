@@ -1,4 +1,4 @@
-# EmojiCraft 0.2.0
+# EmojiCraft 0.2.2
 
 **Estado: En pruebas.** Plugin de Winter’s Lab.
 
@@ -7,7 +7,7 @@ EmojiCraft muestra reacciones flotantes en Minecraft Java. El jugador usa `/emoj
 ## Instalación
 
 1. Usa **Paper para Minecraft Java 26.2 con Java 25**. Este JAR se compiló contra Paper API **26.2.build.135-stable**.
-2. Extrae el [ZIP de entrega](https://chatgpt.com/library?file_id=libfile_b9859bd69e6c8191993d6a90e5be6988&account_id=personal). Copia `EmojiCraft-Paper-26.2-0.2.0.jar` en `plugins/` y arranca Paper. El primer arranque crea `plugins/EmojiCraft/config.yml`, `emojis.yml` y trece imágenes de muestra.
+2. Compila el proyecto con las instrucciones de este README. Copia el archivo `target/EmojiCraft-Paper-26.2-0.2.2.jar` en `plugins/` y arranca Paper. El primer arranque crea `plugins/EmojiCraft/config.yml`, `emojis.yml` y trece imágenes de muestra.
 3. Entra con Minecraft Java 26.2 y prueba `/emoji risa`. Para ver tu propia reacción, cambia a tercera persona.
 
 El cliente puede usar Minecraft vanilla. El paquete solo contiene el plugin para Paper. Documentación de la API en [PaperMC](https://jd.papermc.io/paper/26.2/).
@@ -73,7 +73,7 @@ El escaneo revisa hasta 1024 entradas y procesa hasta 256 imágenes distintas po
 
 ### GIF de ejemplo
 
-Usa `/e preview corazon_latido`, `/e preview calavera_rebote` o `/e preview estrella_brillo` como operador. `/e` es un alias de `/emoji`. Las muestras se copian una vez y se respetan los archivos que ya existan.
+Usa `/ec preview corazon_latido`, `/ec preview calavera_rebote` o `/ec preview estrella_brillo` como operador. `/ec` y `/emojicraft` son alias de `/emoji`. Las muestras se copian una vez y se respetan los archivos que ya existan.
 
 Cada GIF admite hasta 60 fotogramas y está sujeto a los límites de bytes y dimensiones de la configuración. El catálogo completo admite 600 fotogramas. La animación se repite mientras la reacción está visible, dura lo configurado para el emoji y comparte fase entre quienes muestran ese mismo emoji simultáneamente. Los fotogramas usan un mínimo de 125 ms y el servidor los actualiza al ritmo de su tarea global. La animación puede omitir fotogramas rápidos o en caso de lag.
 
