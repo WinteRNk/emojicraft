@@ -1,12 +1,12 @@
 name: EmojiCraft
-version: '0.2.0'
+version: '0.2.2'
 main: dev.emojicraft.EmojiCraft
 api-version: '26.2'
 description: Reacciones flotantes para Minecraft
 commands:
   emoji:
     description: Muestra una reacción flotante
-    aliases: [e]
+    aliases: [ec, e, emojicraft]
     usage: /emoji help
 permissions:
   emojicraft.use:
