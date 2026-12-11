@@ -36,13 +36,16 @@ record Catalog(Settings settings, Map<String, Reaction> reactions) {
 
     record Settings(boolean maps, int cooldown, int duration, int maxDuration,
                     int viewDistance, int maxEmojis, int maxActive, int maxBytes,
-                    int maxDimension, int mapPoolLimit) {
+                    int maxDimension, int mapPoolLimit, boolean reactionMenuEnabled) {
         static Settings parse(ConfigurationSection config) {
             String mode = string(config, "mode", "map");
             if (!mode.equals("map") && !mode.equals("text")) {
                 throw new IllegalArgumentException("mode debe ser map o text");
             }
             int maximum = integer(config, "max-duration-seconds", 10, 1, 60);
+            if (config.contains("reaction-menu-enabled") && !config.isBoolean("reaction-menu-enabled")) {
+                throw new IllegalArgumentException("reaction-menu-enabled debe ser true o false");
+            }
             return new Settings(mode.equals("map"),
                 integer(config, "cooldown-seconds", 5, 0, 300),
                 integer(config, "default-duration-seconds", Math.min(3, maximum), 1, maximum), maximum,
@@ -51,7 +54,8 @@ record Catalog(Settings settings, Map<String, Reaction> reactions) {
                 integer(config, "max-active", 24, 1, 64),
                 integer(config, "max-png-bytes", 1048576, 128, 2097152),
                 integer(config, "max-png-dimension", 512, 16, 1024),
-                integer(config, "map-pool-limit", 128, 1, 256));
+                integer(config, "map-pool-limit", 128, 1, 256),
+                config.getBoolean("reaction-menu-enabled", true));
         }
     }
 

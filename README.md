@@ -1,3 +1,15 @@
+## Menú de reacciones (0.2.4)
+
+Entra al mundo y escribe **`/ec`** sin argumentos. Haz clic en un emoji para
+mostrarlo sobre tu personaje; las flechas cambian de página si hay más de 45.
+Los íconos son objetos de Minecraft: el PNG o GIF original aparece al reaccionar.
+Solo verás las reacciones disponibles para tus permisos. El menú y
+`/ec <nombre>` comparten el mismo tiempo de espera. No hace falta instalar un mod ni un pack.
+
+Para dejar solo los comandos, agrega o cambia `reaction-menu-enabled: false` en
+`plugins/EmojiCraft/config.yml` y ejecuta `/ec reload`. El menú viene activado
+si no pones esa opción; puedes reactivarlo con `true`. No hace falta cambiar el JAR.
+
 # EmojiCraft 0.2.2
 
 **Estado: En pruebas.** Plugin de Winter’s Lab.

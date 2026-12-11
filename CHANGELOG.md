@@ -1,3 +1,11 @@
+## 0.2.4
+
+- El menú de `/ec` se puede desactivar en config.yml sin cambiar el resto de comandos.
+
+## 0.2.3
+
+- `/ec` abre un selector paginado; el comando directo y los permisos se conservan.
+
 # Historial de cambios
 
 ## 0.2.0 (Paper)

@@ -19,6 +19,7 @@ public final class EmojiChecks {
 
     public static void main(String[] args) throws Exception {
         check("configuración y límites estrictos", EmojiChecks::settings);
+        check("menú opcional y compatible con configuraciones anteriores", EmojiChecks::optionalMenu);
         check("nombres y comandos reservados", EmojiChecks::names);
         check("diez muestras y PNG automático", EmojiChecks::registration);
         check("PNG inválido, truncado y con CRC modificado", EmojiChecks::invalidImages);
@@ -47,6 +48,17 @@ public final class EmojiChecks {
         yaml.set("default-duration-seconds", 3);
         rejects(IllegalArgumentException.class, () -> Catalog.Settings.parse(yaml));
         yaml.set("default-duration-seconds", "1");
+        rejects(IllegalArgumentException.class, () -> Catalog.Settings.parse(yaml));
+    }
+
+    private static void optionalMenu() throws Exception {
+        var yaml = new YamlConfiguration();
+        require(Catalog.Settings.parse(yaml).reactionMenuEnabled());
+        yaml.loadFromString("reaction-menu-enabled: false");
+        require(!Catalog.Settings.parse(yaml).reactionMenuEnabled());
+        yaml.loadFromString("reaction-menu-enabled: true");
+        require(Catalog.Settings.parse(yaml).reactionMenuEnabled());
+        yaml.loadFromString("reaction-menu-enabled: no-es-un-booleano");
         rejects(IllegalArgumentException.class, () -> Catalog.Settings.parse(yaml));
     }
 

@@ -38,6 +38,7 @@ public final class EmojiCraft extends JavaPlugin implements Listener {
     private static final String PREVIEW = "emojicraft.admin.preview";
     private final Lifetimes<Visual> lifetimes = new Lifetimes<>(Visual::remove);
     private Catalog catalog;
+    private ReactionMenu reactionMenu;
     private Map<String, MapPool.Entry> maps = Map.of();
     private MapPool pool;
     private BukkitTask ticker;
@@ -56,6 +57,8 @@ public final class EmojiCraft extends JavaPlugin implements Listener {
             return;
         }
         getServer().getPluginManager().registerEvents(this, this);
+        reactionMenu = new ReactionMenu(this, this::availableReactions, (player, id) -> show(player, id, false));
+        getServer().getPluginManager().registerEvents(reactionMenu, this);
         getServer().getWorlds().forEach(world -> world.getEntities().forEach(this::removeOrphan));
         ticker = getServer().getScheduler().runTaskTimer(this, () -> {
             long tickTime = now();
@@ -97,6 +100,9 @@ public final class EmojiCraft extends JavaPlugin implements Listener {
 
     @Override
     public void onDisable() {
+        if (reactionMenu != null) {
+            reactionMenu.closeOpenMenus();
+        }
         if (ticker != null) {
             ticker.cancel();
         }
@@ -140,6 +146,9 @@ public final class EmojiCraft extends JavaPlugin implements Listener {
         lifetimes.clearVisuals();
         maps = prepared;
         catalog = next;
+        if (reactionMenu != null && !next.settings().reactionMenuEnabled()) {
+            reactionMenu.closeOpenMenus();
+        }
     }
 
     private void reload(CommandSender sender) {
@@ -181,6 +190,11 @@ public final class EmojiCraft extends JavaPlugin implements Listener {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length == 0 && label.equalsIgnoreCase("ec") && catalog.settings().reactionMenuEnabled()
+                && sender instanceof Player player) {
+            reactionMenu.open(player);
+            return true;
+        }
         String action = args.length == 0 ? "help" : args[0].toLowerCase(Locale.ROOT);
         switch (action) {
             case "help" -> help(sender);
@@ -277,11 +291,17 @@ public final class EmojiCraft extends JavaPlugin implements Listener {
     }
 
     private List<String> available(CommandSender sender) {
-        return catalog.reactions().values().stream().filter(r -> r.allowed(sender::hasPermission))
-            .map(Catalog.Reaction::id).toList();
+        return availableReactions(sender).stream().map(Catalog.Reaction::id).toList();
+    }
+
+    private List<Catalog.Reaction> availableReactions(CommandSender sender) {
+        return catalog.reactions().values().stream().filter(r -> r.allowed(sender::hasPermission)).toList();
     }
 
     private void help(CommandSender sender) {
+        if (sender instanceof Player && catalog.settings().reactionMenuEnabled()) {
+            sender.sendMessage("/ec · Abre el menú de reacciones.");
+        }
         sender.sendMessage("/emoji <nombre> · /emoji list · /emoji help");
         if (sender.hasPermission(PREVIEW)) {
             sender.sendMessage("/emoji preview <nombre> · En tercera persona puedes ver tu reacción.");

@@ -1,5 +1,7 @@
 # map utiliza PNG y GIF. text utiliza símbolos en un Display con billboard.
 mode: map
+# Cambia a false y ejecuta /ec reload para desactivar solo el menú.
+reaction-menu-enabled: true
 cooldown-seconds: 5
 default-duration-seconds: 3
 max-duration-seconds: 10

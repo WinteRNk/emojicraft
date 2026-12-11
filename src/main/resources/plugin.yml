@@ -1,5 +1,5 @@
 name: EmojiCraft
-version: '0.2.2'
+version: '0.2.4'
 main: dev.emojicraft.EmojiCraft
 api-version: '26.2'
 description: Reacciones flotantes para Minecraft
