@@ -33,7 +33,7 @@ public final class EmojiChecks {
         check("paleta, transparencia y proporción del PNG", EmojiChecks::palette);
         check("índices de mapa persistidos y rechazo de duplicados", EmojiChecks::mapState);
         check("GIF animados, transparencia, tiempos y nombres duplicados", EmojiChecks::animated);
-        System.out.println("Resultado: " + passed + "/14 casos aprobados.");
+        System.out.println("Resultado: " + passed + " casos aprobados.");
     }
 
     private static void settings() throws Exception {
