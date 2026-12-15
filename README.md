@@ -1,6 +1,6 @@
 # EmojiCraft 0.2.0
 
-**Estado: En pruebas.** Plugin de Winter’s Lab.
+**Estado: En pruebas.**
 
 EmojiCraft muestra reacciones flotantes en Minecraft Java. El jugador usa `/emoji risa` y quienes estén cerca pueden verla durante tres segundos con la configuración inicial.
 

@@ -44,7 +44,7 @@ Paper intentó descargar `mojang_26.2.jar`, pero el entorno no pudo resolver `pi
 | Concurrencia | Configura `max-active: 1`, recarga y activa una reacción con A. B debe esperar a que termine para activar la suya. Comprueba también que cada jugador puede tener una única reacción activa con `cooldown-seconds: 0`. |
 
 
-## Revisión de ingreso a Winter’s Lab
+## Revisión de la entrega
 
 Se verificaron la integridad del JAR, el formato de clases de Java 25 y la coincidencia de los recursos empaquetados con los originales. Los 14 casos aprobados corresponden a la entrega. Queda pendiente repetir la compilación y validar visibilidad, animación y recarga con clientes vanilla en Paper.
 
